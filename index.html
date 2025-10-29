@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Tentación - Panadería y Dulcería</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos para el panel desplegable */
+        .admin-dropdown {
+            position: relative;
+            margin-left: auto; /* Push to the right */
+        }
+        
+        .admin-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 300px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1001;
+            padding: 20px;
+            border-radius: 8px;
+            top: 100%;
+            margin-top: 5px;
+        }
+        
+        .admin-dropdown:hover .admin-dropdown-content {
+            display: block;
+        }
+        
+        .admin-toggle {
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+        }
+        
+        .admin-toggle:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .admin-toggle i {
+            font-size: 1.1em;
+        }
+        
+        /* Ensure the nav container uses flex */
+        nav ul {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>Dulce Tentación</h1>
+            <p>Panadería y Dulcería Artesanal</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li class="admin-dropdown">
+                    <div class="admin-toggle">
+                        <i class="fas fa-plus-circle"></i> Agregar Producto
+                    </div>
+                    <div class="admin-dropdown-content">
+                        <h3>Agregar Nuevo Producto</h3>
+                        <form id="product-form">
+                            <input type="hidden" id="product-id">
+                            
+                            <div class="form-group">
+                                <label for="product-name">Nombre del Producto:</label>
+                                <input type="text" id="product-name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-category">Categoría:</label>
+                                <select id="product-category" required>
+                                    <option value="panaderia">Panadería</option>
+                                    <option value="dulceria">Dulcería</option>
+                                    <option value="pasteleria">Pastelería</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-price">Precio ($):</label>
+                                <input type="number" id="product-price" min="0" step="0.01" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-description">Descripción:</label>
+                                <textarea id="product-description" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-image">Imagen del Producto:</label>
+                                <input type="file" id="product-image" accept="image/*">
+                                <div id="image-preview" class="image-preview"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn">Guardar Producto</button>
+                            <button type="button" id="cancel-edit" class="btn btn-secondary">Cancelar</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <div class="user-icon" id="user-icon">
+                <i class="fas fa-user"></i>
+                <span class="user-name" id="user-name" style="display: none;"></span>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel">
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide active">
+                    <img src="https://dalexa.com.ec/wp-content/uploads/2021/04/IMG_7465-scaled.jpg" alt="Delicious Brownies">
+                    <div class="carousel-caption">
+                    <h2>Deliciosos Brownies</B></h2>
+                    <p>Brownies con tus toppings favoritos</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://static01.nyt.com/images/2024/07/29/multimedia/strawberry-cheesecake-cjbt/strawberry-cheesecake-cjbt-jumbo.jpg?quality=75&auto=webp" alt="Delicious Cheesecake">
+                <div class="carousel-caption">
+                    <h2>Exquisitos Cheesecakes</h2>
+                    <p>Llenos de sabor</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://abmauri.es/wp-content/uploads/2020/08/articulo-1-imagen.jpg" alt="Fresh Bread">
+                <div class="carousel-caption">
+                    <h2>Pan Fresco</h2>
+                    <p>Horneado diariamente con ingredientes naturales</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <img src="https://anitadelrio.co/wp-content/uploads/2021/03/DSC3239-scaled.jpg" alt="Galletas Variadas">
+                <div class="carousel-caption">
+                    <h2>Galletas Variadas</h2>
+                    <p>Tus galletas favoritas aquí</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control prev" aria-label="Previous slide">❮</button>
+        <button class="carousel-control next" aria-label="Next slide">❯</button>
+        <div class="carousel-indicators"></div>
+    </div>
+</section>
+    <!-- Productos Destacados -->
+    <section class="featured-products" id="productos">
+        <h2>Nuestros Productos</h2>
+        <div class="product-filters">
+            <button class="filter-btn active" data-category="todos">Todos</button>
+            <button class="filter-btn" data-category="panaderia">Panadería</button>
+            <button class="filter-btn" data-category="dulceria">Dulcería</button>
+            <button class="filter-btn" data-category="pasteleria">Pastelería</button>
+        </div>
+        <div class="products-container" id="products-container">
+            <!-- Los productos se cargarán dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="sobre-nosotros">
+        <div class="about-content">
+            <h2>Sobre Nosotros</h2>
+            <p>En Dulce Tentación nos dedicamos a crear los mejores productos de panadería y dulcería con ingredientes frescos y naturales. Nuestro equipo de expertos pasteleros trabaja con pasión para ofrecerte sabores únicos que endulzarán tus momentos especiales.</p>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <h2>Contáctanos</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Dirección: Calle Dulce 123, Ciudad</p>
+                <p><i class="fas fa-phone"></i> Teléfono: (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> Email: info@dulcetentacion.com</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Nombre" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Mensaje" required></textarea>
+                <button type="submit" class="btn">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Horario de Atención</h3>
+                <p>Lunes a Viernes: 8:00 AM - 8:00 PM</p>
+                <p>Sábados: 9:00 AM - 6:00 PM</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Dulce Tentación. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras -->
+    <div class="cart-overlay">
+        <div class="cart">
+            <span class="close-cart"><i class="fas fa-times"></i></span>
+            <h2>Tu Carrito</h2>
+            <div class="cart-content">
+    <!-- Modal de Autenticación -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal">
+            <span class="close-auth" id="close-auth"><i class="fas fa-times"></i></span>
+            
+            <!-- Formulario de Inicio de Sesión -->
+    <!-- Carrito de Compras -->
+    <div class="cart-overlay">
+        <div class="cart">
+            <span class="close-cart"><i class="fas fa-times"></i></span>
+            <h2>Tu Carrito</h2>
+            <div class="cart-content">
+                <!-- Los productos del carrito se cargarán aquí -->
+            </div>
+            <div class="cart-footer">
+                <h3>Total: $<span class="cart-total">0</span></h3>
+                <button class="clear-cart btn">Vaciar Carrito</button>
+                <button class="checkout btn">Pagar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Autenticación -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal">
+            <span class="close-auth" id="close-auth"><i class="fas fa-times"></i></span>
+            
+            <!-- Formulario de Inicio de Sesión -->
+            <div class="auth-form" id="login-form-container">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn">Iniciar Sesión</button>
+                    <p class="auth-switch">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+                </form>
+            </div>
+            
+            <!-- Formulario de Registro -->
+            <div class="auth-form" id="register-form-container" style="display: none;">
+                <h2>Crear Cuenta</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Nombre:</label>
+                        <input type="text" id="register-name" required placeholder="Tu nombre completo">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email:</label>
+                        <input type="email" id="register-email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Contraseña:</label>
+                        <input type="password" id="register-password" required placeholder="••••••••" minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirmar Contraseña:</label>
+                        <input type="password" id="register-confirm-password" required placeholder="••••••••" minlength="6">
+                    </div>
+                    <button type="submit" class="btn">Registrarse</button>
+                    <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión aquí</a></p>
+                </form>
+            </div>
+            
+            <!-- Menú de usuario logueado -->
+            <div class="user-menu" id="user-menu" style="display: none;">
+                <h2>Mi Cuenta</h2>
+                <p class="welcome-message">Bienvenido, <span id="welcome-user-name"></span>!</p>
+                <button class="btn btn-logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </div>
+    </div>
